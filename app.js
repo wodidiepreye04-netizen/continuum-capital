@@ -96,6 +96,18 @@ document.addEventListener('DOMContentLoaded', () => {
             updateCalculator();
         });
 
+        calcAmountInput.addEventListener('input', (e) => {
+            let val = parseInt(e.target.value, 10);
+            if (!isNaN(val)) {
+                if (val > 200000) {
+                    val = 200000;
+                    calcAmountInput.value = val;
+                }
+                calcSlider.value = val;
+                updateCalculator();
+            }
+        });
+
         calcAmountInput.addEventListener('change', (e) => {
             let val = parseInt(e.target.value, 10);
             if (isNaN(val) || val < 500) {
